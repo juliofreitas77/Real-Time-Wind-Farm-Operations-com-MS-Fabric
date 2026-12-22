@@ -123,5 +123,5 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 
 ## 👤 Autor
 
-**[Júlio César Silva de Freitas]**: Engenheiro de Dados
+**Júlio César Silva de Freitas**: Engenheiro de Dados
 [LinkedIn](https://www.linkedin.com/in/juliocsilvafreitas/) · [GitHub](https://github.com/juliofreitas77)
