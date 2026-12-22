@@ -12,7 +12,7 @@ Pipeline de dados **em tempo real** no **Microsoft Fabric (Real-Time Intelligenc
 
 | Passo | Etapa | Descrição |
 |---|---|---|
-| 1 | **Fonte de dados** | Um **Notebook** simula a fonte de dados em tempo real (leituras das turbinas), usando um endpoint **Kafka** |
+| 1 | **Fonte de dados** | Um **Notebook** (Python) simula a fonte de dados em tempo real (leituras das turbinas) e envia os eventos para o **Custom Endpoint do Eventstream** usando o SDK do **Azure Event Hubs** |
 | 2 | **Ingestão e tratamento** | O **Eventstream** grava os eventos em um **Lakehouse** e em um **KQL Database** dentro de um **Eventhouse**, onde os dados passam pelas camadas Bronze, Silver e Gold. A lógica de carga fica em **KQL Querysets** |
 | 3 | **Consumo** | **Real-Time Dashboard** para monitoramento ao vivo e **Semantic Model** em **DirectQuery** sobre o KQL Database |
 | 4 | **Alertas** | **Activator** dispara alertas a partir do Real-Time Dashboard |
@@ -26,7 +26,7 @@ Pipeline de dados **em tempo real** no **Microsoft Fabric (Real-Time Intelligenc
 - **Real-Time Intelligence**: Real-Time Dashboard, Activator
 - **Power BI**: Semantic Model (DirectQuery), relatórios
 - **Linguagens**: KQL (Kusto Query Language), Python
-- **Streaming**: Apache Kafka (endpoint)
+- **Streaming**: Eventstream Custom Endpoint (protocolo Event Hub), SDK `azure-eventhub` e `semantic-link-labs`
 
 ---
 
@@ -83,6 +83,7 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 ├── docs/
 │   ├── arquitetura.png            # Diagrama da solução
 │   └── arquitetura.excalidraw     # Versão editável simplificada (excalidraw.com)
+├── fabric/                        # Itens do workspace sincronizados pela integração Git do Fabric
 ├── kql/
 │   ├── 00_setup/                  # Organização das tabelas em pastas
 │   ├── 02_silver/                 # Função, tabela e update policy da Silver
@@ -92,7 +93,7 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 └── README.md
 ```
 
-> Se o workspace estiver sincronizado pela integração Git do Fabric, os itens (Eventstream, Eventhouse, Querysets, Dashboard etc.) aparecem em pastas no formato `NomeDoItem.TipoDoItem`.
+> A pasta `fabric/` é mantida pela integração Git do Fabric: cada item (Eventstream, Eventhouse, Querysets, Dashboard, Activator, Notebook, Semantic Model, Report) fica numa pasta no formato `NomeDoItem.TipoDoItem`.
 
 ---
 
@@ -100,8 +101,8 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 
 1. Crie um workspace no Microsoft Fabric (com capacidade ou trial).
 2. Crie um **Eventhouse**. O KQL Database é criado junto.
-3. Crie um **Eventstream** com destinos para o **Lakehouse** e para a tabela `RawTurbineEvents` no KQL Database.
-4. Execute o **Notebook** para simular o envio de eventos.
+3. Crie um **Eventstream** com uma origem **Custom Endpoint** e destinos para o **Lakehouse** e para a tabela `RawTurbineEvents` no KQL Database.
+4. Execute o **Notebook** para simular o envio de eventos. A connection string do Custom Endpoint é obtida em tempo de execução pela API do Eventstream (`semantic-link-labs`), sem chaves no código.
 5. Rode os scripts KQL na ordem: `02_silver` → `03_gold` → `00_setup`.
 6. Valide com os scripts de `99_validacao`.
 7. Monte o **Real-Time Dashboard** com as queries de `04_dashboard` e configure os alertas no **Activator**.
