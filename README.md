@@ -82,7 +82,7 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 ```
 ├── docs/
 │   ├── arquitetura.png            # Diagrama da solução
-│   └── arquitetura.excalidraw     # Diagrama editável (excalidraw.com)
+│   └── arquitetura.excalidraw     # Versão editável simplificada (excalidraw.com)
 ├── kql/
 │   ├── 00_setup/                  # Organização das tabelas em pastas
 │   ├── 02_silver/                 # Função, tabela e update policy da Silver
