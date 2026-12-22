@@ -1,0 +1,13 @@
+// ============================================================
+// Tile     : Energia gerada por turbina (por minuto)
+// Origem   : FactTurbineEvents (Gold)
+// Visual   : Gráfico de linha (uma linha por turbina)
+// Obs.     : _startTime e _endTime são parâmetros automáticos do
+//            seletor de tempo do Real-Time Dashboard
+// ============================================================
+FactTurbineEvents
+// Mantém só o período selecionado no dashboard (intervalo inclusivo)
+| where EventTimeUtc between (_startTime .. _endTime)
+// Soma a energia por minuto e por turbina, arredondando para 2 casas
+| summarize energykwh = round(sum(EnergyGeneratedKwh), 2)
+    by bin(EventTimeUtc, 1m), TurbineName

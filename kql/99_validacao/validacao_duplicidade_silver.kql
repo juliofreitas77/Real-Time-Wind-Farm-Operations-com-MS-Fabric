@@ -1,0 +1,10 @@
+// ============================================================
+// Script   : validacao_duplicidade_silver.kql
+// Objetivo : Verificar se há ReadingId duplicado na Silver
+//            (por exemplo, depois de uma carga retroativa)
+// Resultado esperado: 0
+// ============================================================
+CleanTurbineEvents
+| summarize Qtde = count() by ReadingId   // Conta as linhas de cada ReadingId
+| where Qtde > 1                          // Mantém só os IDs repetidos
+| count                                   // Quantos IDs duplicados existem

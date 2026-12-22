@@ -1,0 +1,51 @@
+// ============================================================
+// Script   : silver_clean_turbine_events.kql
+// Objetivo : Tratar os eventos brutos (Bronze) e gravar na Silver
+// Origem   : RawTurbineEvents (coluna Data do tipo dynamic, JSON do Eventstream)
+// Destino  : CleanTurbineEvents
+// Execução : Eventhouse > KQL Database > comandos de gerenciamento
+// ============================================================
+.execute database script with (ThrowOnErrors = true) <|
+
+// ---------- 1. Função de transformação ----------
+// Extrai cada campo do JSON (Data), converte para o tipo certo
+// e descarta registros sem as chaves mínimas.
+.create-or-alter function with (folder = "02_Silver", docstring = "Limpeza e tipagem dos eventos de turbinas")
+fx_cleanTurbineEvents() {
+    RawTurbineEvents
+    | project
+        ReadingId            = tostring(Data.reading_id),          // ID único da leitura
+        EventTimeUtc         = todatetime(Data.event_time_utc),    // Momento do evento (UTC)
+        TurbineId            = tostring(Data.turbine_id),
+        TurbineName          = tostring(Data.turbine_name),
+        FarmId               = tostring(Data.farm_id),
+        FarmName             = tostring(Data.farm_name),
+        Region               = tostring(Data.region),
+        Status               = tostring(Data.status),              // Estado operacional da turbina
+        WindSpeedMps         = toreal(Data.wind_speed_mps),        // Velocidade do vento (m/s)
+        WindDirection        = tostring(Data.wind_direction),
+        NacelleTempC         = toreal(Data.nacelle_temp_c),        // Temperatura da nacele (°C)
+        InstantPowerKw       = toreal(Data.instant_power_kw),      // Potência instantânea (kW)
+        EnergyGeneratedKwh   = toreal(Data.energy_generated_kwh),  // Energia gerada no intervalo (kWh)
+        CapacityKw           = toint(Data.capacity_kw),            // Capacidade nominal (kW)
+        MeasurementIntervalS = toint(Data.measurement_interval_s)  // Intervalo da medição (s)
+    // Qualidade mínima: sem ID, sem turbina ou sem data, o registro é descartado
+    | where isnotempty(ReadingId)
+        and isnotempty(TurbineId)
+        and isnotnull(EventTimeUtc)
+}
+
+// ---------- 2. Tabela de destino ----------
+// O take 0 cria a tabela com o mesmo schema da saída da função, sem linhas
+.set-or-append CleanTurbineEvents <| fx_cleanTurbineEvents() | take 0
+
+// ---------- 3. Update policy ----------
+// A cada nova ingestão na Raw, roda a função e grava o resultado na Silver.
+// Atenção: a propriedade se chama "IsEnabled" (com "d" no final).
+.alter table CleanTurbineEvents policy update
+'[{"IsEnabled": true, "Source": "RawTurbineEvents", "Query": "fx_cleanTurbineEvents()"}]'
+
+// ---------- 4. Carga retroativa (rodar UMA vez, FORA deste script) ----------
+// A update policy não reprocessa o que já existia na Raw.
+// Rodar de novo duplica os dados.
+// .set-or-append CleanTurbineEvents <| fx_cleanTurbineEvents()

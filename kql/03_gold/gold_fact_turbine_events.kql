@@ -1,0 +1,57 @@
+// ============================================================
+// Script   : gold_fact_turbine_events.kql
+// Objetivo : Enriquecer a Silver para consumo analítico (Gold)
+// Origem   : CleanTurbineEvents (Silver)
+// Destino  : FactTurbineEvents (Gold)
+// Fluxo    : Raw -(update policy)-> Clean -(update policy)-> Fact
+// ============================================================
+.execute database script with (ThrowOnErrors = true) <|
+
+// ---------- 1. Função de enriquecimento ----------
+.create-or-alter function with (folder = "03_Gold", docstring = "Fato de leituras das turbinas, com atributos de tempo e faixas")
+fx_factTurbineEvents() {
+    CleanTurbineEvents
+    | project
+        ReadingId,
+        EventTimeUtc,
+        // Arredonda para o minuto cheio (ex.: 10:37:42 -> 10:37:00); usado nas agregações por minuto
+        EventMinute = bin(EventTimeUtc, 1m),
+        // Partes da data, para filtros e segmentações no dashboard (todas do tipo int)
+        Year   = datetime_part("year",   EventTimeUtc),
+        Month  = datetime_part("month",  EventTimeUtc),
+        Day    = datetime_part("day",    EventTimeUtc),
+        Hour   = datetime_part("hour",   EventTimeUtc),
+        Minute = datetime_part("minute", EventTimeUtc),
+        Second = datetime_part("second", EventTimeUtc),
+        // Atributos da turbina e do parque (desnormalizados, para leitura rápida)
+        TurbineId, TurbineName, FarmId, FarmName, Region, Status,
+        WindSpeedMps,
+        // Faixa de vento (m/s). O isnull vem primeiro para o nulo não cair em "Storm"
+        WindBand = case(
+            isnull(WindSpeedMps), "Unknown",
+            WindSpeedMps < 4,     "Low",      // abaixo da velocidade mínima de geração
+            WindSpeedMps < 10,    "Normal",
+            WindSpeedMps < 18,    "Strong",
+                                  "Storm"     // 18 m/s ou mais
+        ),
+        WindDirection,
+        NacelleTempC,
+        // Faixa de temperatura da nacele (°C). O isnull vem primeiro para o nulo não cair em "Hot"
+        TemperatureBand = case(
+            isnull(NacelleTempC), "Unknown",
+            NacelleTempC < 40,    "Normal",
+            NacelleTempC < 55,    "Warm",
+                                  "Hot"       // 55 °C ou mais: alerta
+        ),
+        InstantPowerKw, EnergyGeneratedKwh, CapacityKw, MeasurementIntervalS
+}
+
+// ---------- 2. Tabela de destino (só o schema, sem linhas) ----------
+.set-or-append FactTurbineEvents <| fx_factTurbineEvents() | take 0
+
+// ---------- 3. Update policy encadeada: cada ingestão na Clean alimenta a Fact ----------
+.alter table FactTurbineEvents policy update
+'[{"IsEnabled": true, "Source": "CleanTurbineEvents", "Query": "fx_factTurbineEvents()"}]'
+
+// ---------- 4. Carga retroativa (rodar UMA vez, FORA deste script) ----------
+// .set-or-append FactTurbineEvents <| fx_factTurbineEvents()

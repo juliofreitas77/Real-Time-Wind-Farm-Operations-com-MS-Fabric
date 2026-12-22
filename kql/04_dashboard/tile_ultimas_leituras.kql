@@ -1,0 +1,25 @@
+// ============================================================
+// Tile     : Latest Turbine Readings (Últimas leituras das turbinas)
+// Descrição: Live monitoring of the latest 20 readings, tracking status,
+//            wind conditions, nacelle temperature, and power output.
+// Origem   : FactTurbineEvents (Gold)
+// Visual   : Tabela
+// ============================================================
+FactTurbineEvents
+// Filtra pelo seletor de tempo do Real-Time Dashboard (parâmetros automáticos)
+| where EventTimeUtc between (_startTime .. _endTime)
+// Ordena do mais recente para o mais antigo e pega as 20 primeiras linhas (no geral, não por turbina)
+| top 20 by EventTimeUtc desc
+// Colunas exibidas, nesta ordem
+| project
+    EventTimeUtc,        // Momento da leitura (UTC)
+    TurbineName,         // Turbina
+    Region,              // Região do parque
+    Status,              // Estado operacional
+    WindSpeedMps,        // Velocidade do vento (m/s)
+    WindDirection,       // Direção do vento
+    WindBand,            // Faixa de vento
+    NacelleTempC,        // Temperatura da nacele (°C)
+    TemperatureBand,     // Faixa de temperatura
+    InstantPowerKw,      // Potência instantânea (kW)
+    EnergyGeneratedKwh   // Energia gerada no intervalo (kWh)

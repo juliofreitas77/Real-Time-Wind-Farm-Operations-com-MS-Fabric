@@ -1,0 +1,20 @@
+// ============================================================
+// Script   : organize_folders.kql
+// Objetivo : Organizar as tabelas em pastas por camada (Medallion)
+// Execução : Eventhouse > KQL Database > comandos de gerenciamento
+// Obs.     : Idempotente: pode rodar várias vezes sem efeito colateral.
+//            A pasta é só organização visual: não muda nome, dados nem permissões.
+// ============================================================
+
+// Executa os comandos em lote, na ordem em que aparecem.
+// ThrowOnErrors = true: se um comando falhar, o script para e devolve ERRO.
+.execute database script with (ThrowOnErrors = true) <|
+
+// Camada Bronze: dados brutos, como chegam do Eventstream (JSON na coluna Data)
+.alter table RawTurbineEvents folder "01_Bronze"
+
+// Camada Silver: dados limpos e tipados, carregados pela update policy
+.alter table CleanTurbineEvents folder "02_Silver"
+
+// Camada Gold: dados enriquecidos para consumo analítico
+.alter table FactTurbineEvents folder "03_Gold"

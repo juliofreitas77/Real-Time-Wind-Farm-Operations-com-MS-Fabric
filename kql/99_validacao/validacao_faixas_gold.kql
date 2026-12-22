@@ -1,0 +1,8 @@
+// ============================================================
+// Script   : validacao_faixas_gold.kql
+// Objetivo : Conferir a distribuição das faixas de vento e temperatura na Gold.
+//            "Unknown" indica sensor com leitura nula.
+// ============================================================
+FactTurbineEvents
+| summarize Qtde = count() by WindBand, TemperatureBand
+| order by Qtde desc

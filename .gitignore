@@ -1,0 +1,17 @@
+# Segredos e configurações locais (nunca versionar)
+.env
+*.env
+secrets.*
+*connection*string*
+local.settings.json
+
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
