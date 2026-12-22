@@ -1,6 +1,6 @@
 # ⚡ Real Time Wind Farm Operations com MS Fabric
 
-Monitoramento em tempo real de turbinas eólicas: pipeline de dados **em tempo real** no **Microsoft Fabric (Real-Time Intelligence)**: ingestão de eventos de turbinas eólicas, tratamento em **arquitetura Medalhão (Bronze → Silver → Gold)** com **KQL**, dashboard operacional ao vivo, **alertas automáticos** e relatórios analíticos no **Power BI**.
+Pipeline de dados **em tempo real** no **Microsoft Fabric (Real-Time Intelligence)** para operação de um parque eólico: ingestão de eventos das turbinas, tratamento em **arquitetura Medalhão (Bronze → Silver → Gold)** com **KQL**, dashboard operacional ao vivo, **alertas automáticos** e relatórios analíticos no **Power BI**.
 
 > Projeto desenvolvido durante o curso **[nome do curso]**, documentado e comentado por mim para fins de estudo e portfólio.
 
