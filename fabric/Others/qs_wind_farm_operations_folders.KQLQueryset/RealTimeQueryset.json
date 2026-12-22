@@ -1,0 +1,21 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "4f1bdea1-80eb-4c4c-b888-01999e1bf80f",
+        "clusterUri": "",
+        "type": "Fabric",
+        "databaseItemId": "34ef0363-5cfc-9b70-4f03-7f394a124919"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "784979d6-f448-4adf-970e-8243ecdcf982",
+        "content": "// ============================================================\n// Script   : 00_organize_folders.kql\n// Objetivo : Organizar as tabelas em pastas por camada (Medallion)\n// Execução : Eventhouse > KQL Database > comandos de gerenciamento\n// Obs.     : Idempotente: pode rodar várias vezes sem efeito colateral\n// ============================================================\n.execute database script with (ThrowOnErrors =true) <|\n.alter table RawTurbineEvents folder \"01_Bronze\"\n.alter table CleanTurbineEvents folder \"02_Silver\"\n.alter table FactTurbineEvents folder \"03_Gold\"\n",
+        "title": "",
+        "dataSourceId": "4f1bdea1-80eb-4c4c-b888-01999e1bf80f"
+      }
+    ]
+  }
+}

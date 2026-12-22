@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_wind_farm_analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f8f7bdeb-f2d2-a5de-4176-2a90add865f9"
+  }
+}

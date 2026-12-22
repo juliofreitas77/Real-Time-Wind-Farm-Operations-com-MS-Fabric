@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_wind_farm_archive"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ba5c4ac8-3be9-b413-46d1-65217711be49"
+  }
+}

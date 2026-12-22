@@ -1,0 +1,21 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "348b1492-48c6-49d9-ad0c-5af98f9ff4d9",
+        "clusterUri": "",
+        "type": "Fabric",
+        "databaseItemId": "34ef0363-5cfc-9b70-4f03-7f394a124919"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "15e0ca0d-8c54-4b02-b3a5-4efd64c8a5e4",
+        "content": "// ============================================================\n// Script   : 03_gold_fact_turbine_events.kql\n// Objetivo : Enriquecer a Silver para consumo analítico (Gold)\n// Origem   : CleanTurbineEvents (Silver)\n// Destino  : FactTurbineEvents (Gold)\n// Fluxo    : Raw -(update policy)-> Clean -(update policy)-> Fact\n// ============================================================\n\n.execute database script with (ThrowOnErrors=true) <|\n\n.create-or-alter function fx_factTurbineEvents() {\n    CleanTurbineEvents\n    | project \n        ReadingId,\n        EventTimeUtc,\n        EventMinute = bin(EventTimeUtc, 1m),\n        Year = datetime_part(\"year\", EventTimeUtc),\n        Month = datetime_part(\"month\", EventTimeUtc),\n        Day = datetime_part(\"day\", EventTimeUtc),\n        Hour = datetime_part(\"hour\", EventTimeUtc),\n        Minute = datetime_part(\"minute\", EventTimeUtc),\n        Second = datetime_part(\"second\", EventTimeUtc),\n        TurbineId,\n        TurbineName,\n        FarmId,\n        FarmName,\n        Region,\n        Status,\n        WindSpeedMps,\n        WindBand = case(\n            WindSpeedMps < 4, \"Low\",\n            WindSpeedMps < 10, \"Normal\",\n            WindSpeedMps < 18, \"Strong\",\n            \"Storm\"\n        ),\n        WindDirection,\n        NacelleTempC,\n        TemperatureBand = case(\n            NacelleTempC < 40, \"Normal\",\n            NacelleTempC < 55, \"Warm\",\n            \"Hot\"\n        ),\n        InstantPowerKw,\n        EnergyGeneratedKwh,\n        CapacityKw,\n        MeasurementIntervalS\n}\n\n.set-or-append FactTurbineEvents <| fx_factTurbineEvents() | take 0\n\n.alter table FactTurbineEvents policy update\n'[{\"IsEnabled\" : true, \"Source\" : \"CleanTurbineEvents\", \"Query\" : \"fx_factTurbineEvents\"}]'",
+        "title": "",
+        "dataSourceId": "348b1492-48c6-49d9-ad0c-5af98f9ff4d9"
+      }
+    ]
+  }
+}

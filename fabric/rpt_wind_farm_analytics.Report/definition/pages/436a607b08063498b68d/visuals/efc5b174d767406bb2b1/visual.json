@@ -1,0 +1,167 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "efc5b174d767406bb2b1",
+  "position": {
+    "x": 11,
+    "y": 504,
+    "z": 1,
+    "height": 494,
+    "width": 1909,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "TurbineName"
+                }
+              },
+              "queryRef": "Kusto Query Result.TurbineName",
+              "nativeQueryRef": "TurbineName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Kusto Query Result.Region",
+              "nativeQueryRef": "Region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "Kusto Query Result.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "EventTimeUtc"
+                }
+              },
+              "queryRef": "Kusto Query Result.EventTimeUtc",
+              "nativeQueryRef": "EventTimeUtc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "WindSpeedMps"
+                }
+              },
+              "queryRef": "Sum(Kusto Query Result.WindSpeedMps)",
+              "nativeQueryRef": "WindSpeedMps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "WindDirection"
+                }
+              },
+              "queryRef": "Kusto Query Result.WindDirection",
+              "nativeQueryRef": "WindDirection"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "NacelleTempC"
+                }
+              },
+              "queryRef": "Sum(Kusto Query Result.NacelleTempC)",
+              "nativeQueryRef": "NacelleTempC"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "InstantPowerKw"
+                }
+              },
+              "queryRef": "Sum(Kusto Query Result.InstantPowerKw)",
+              "nativeQueryRef": "InstantPowerKw"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "EnergyGeneratedKwh"
+                }
+              },
+              "queryRef": "Sum(Kusto Query Result.EnergyGeneratedKwh)",
+              "nativeQueryRef": "EnergyGeneratedKwh"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Kusto Query Result"
+                  }
+                },
+                "Property": "EventTimeUtc"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

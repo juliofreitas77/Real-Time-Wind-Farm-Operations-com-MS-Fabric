@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "rpt_wind_farm_analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5a9600ce-36a5-8fc8-4fdb-fd986e6a2b79"
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "sources": [
+    {
+      "id": "6c3c92b4-d358-4296-a7cf-a52b92fa26ed",
+      "name": "WindFarmSource",
+      "type": "CustomEndpoint",
+      "properties": {}
+    }
+  ],
+  "destinations": [
+    {
+      "id": "80d1a35c-eba1-44ec-ab9a-56b92792cbd5",
+      "name": "Lakehouse",
+      "type": "Lakehouse",
+      "properties": {
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "ba5c4ac8-3be9-b413-46d1-65217711be49",
+        "schema": "",
+        "deltaTable": "RawTurbineEvents",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "es_wind_farm_real_time_ingestion-stream"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "es_wind_farm_real_time_ingestion-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "reading_id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "event_ts",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "event_time_utc",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "turbine_id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "turbine_name",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "farm_id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "farm_name",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "region",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "status",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "wind_speed_mps",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "wind_direction",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "nacelle_temp_c",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "instant_power_kw",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "energy_generated_kwh",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "capacity_kw",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "measurement_interval_s",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "host_name",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b97266bd-6f37-4c11-83f9-c6a69ad2a51a",
+      "name": "Eventhouse",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "DirectIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "34ef0363-5cfc-9b70-4f03-7f394a124919",
+        "tableName": "RawTurbineEvents",
+        "connectionName": "es_wind_farm_real_time_ingestion_uybucu",
+        "mappingRuleName": "RawTurbineEvents_mapping"
+      },
+      "inputNodes": [
+        {
+          "name": "es_wind_farm_real_time_ingestion-stream"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "es_wind_farm_real_time_ingestion-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "reading_id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "event_ts",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "event_time_utc",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "turbine_id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "turbine_name",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "farm_id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "farm_name",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "region",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "status",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "wind_speed_mps",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "wind_direction",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "nacelle_temp_c",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "instant_power_kw",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "energy_generated_kwh",
+                "type": "Float",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "capacity_kw",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "measurement_interval_s",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "host_name",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "b36cd0ba-3ecc-4f49-b6bd-7355fa6ef41f",
+      "name": "es_wind_farm_real_time_ingestion-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "WindFarmSource"
+        }
+      ]
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.1"
+}

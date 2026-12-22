@@ -1,0 +1,72 @@
+// KQL script
+// Use management commands in this script to configure your database items, such as tables, functions, materialized views, and more.
+
+
+.create-merge table RawTurbineEvents (Data:dynamic) with (folder = "01_Bronze") 
+.create-or-alter table RawTurbineEvents ingestion json mapping 'RawTurbineEvents_mapping'
+```
+[{"Properties":{"Path":"$"},"column":"Data","datatype":""}]
+```
+.create-merge table CleanTurbineEvents (ReadingId:string, EventTimeUtc:datetime, TurbineId:string, TurbineName:string, FarmId:string, FarmName:string, Region:string, Status:string, WindSpeedMps:real, WindDirection:string, NacelleTempC:real, InstantPowerKw:real, EnergyGeneratedKwh:real, CapacityKw:int, MeasurementIntervalS:int) with (folder = "02_Silver") 
+.create-merge table FactTurbineEvents (ReadingId:string, EventTimeUtc:datetime, EventMinute:datetime, Year:long, Month:long, Day:long, Hour:long, Minute:long, Second:long, TurbineId:string, TurbineName:string, FarmId:string, FarmName:string, Region:string, Status:string, WindSpeedMps:real, WindBand:string, WindDirection:string, NacelleTempC:real, TemperatureBand:string, InstantPowerKw:real, EnergyGeneratedKwh:real, CapacityKw:int, MeasurementIntervalS:int) with (folder = "03_Gold") 
+.create-or-alter function with (skipvalidation = "true") fx_cleanTurbineEvents() {	
+	RawTurbineEvents
+	| project
+		ReadingId            = tostring(Data.reading_id),
+		EventTimeUtc         = todatetime(Data.event_time_utc),
+		TurbineId            = tostring(Data.turbine_id),
+		TurbineName          = tostring(Data.turbine_name),
+		FarmId               = tostring(Data.farm_id),
+		FarmName             = tostring(Data.farm_name),
+		Region               = tostring(Data.region),
+		Status               = tostring(Data.status),
+		WindSpeedMps         = toreal(Data.wind_speed_mps),
+		WindDirection        = tostring(Data.wind_direction),
+		NacelleTempC         = toreal(Data.nacelle_temp_c),
+		InstantPowerKw       = toreal(Data.instant_power_kw),
+		EnergyGeneratedKwh   = toreal(Data.energy_generated_kwh),
+		CapacityKw           = toint(Data.capacity_kw),
+		MeasurementIntervalS = toint(Data.measurement_interval_s)
+	| where isnotempty(ReadingId)
+		and isnotempty(TurbineId)
+		and isnotnull(EventTimeUtc)
+}
+.create-or-alter function with (skipvalidation = "true") fx_factTurbineEvents() {
+    CleanTurbineEvents
+    | project 
+        ReadingId,
+        EventTimeUtc,
+        EventMinute = bin(EventTimeUtc, 1m),
+        Year = datetime_part("year", EventTimeUtc),
+        Month = datetime_part("month", EventTimeUtc),
+        Day = datetime_part("day", EventTimeUtc),
+        Hour = datetime_part("hour", EventTimeUtc),
+        Minute = datetime_part("minute", EventTimeUtc),
+        Second = datetime_part("second", EventTimeUtc),
+        TurbineId,
+        TurbineName,
+        FarmId,
+        FarmName,
+        Region,
+        Status,
+        WindSpeedMps,
+        WindBand = case(
+            WindSpeedMps < 4, "Low",
+            WindSpeedMps < 10, "Normal",
+            WindSpeedMps < 18, "Strong",
+            "Storm"
+        ),
+        WindDirection,
+        NacelleTempC,
+        TemperatureBand = case(
+            NacelleTempC < 40, "Normal",
+            NacelleTempC < 55, "Warm",
+            "Hot"
+        ),
+        InstantPowerKw,
+        EnergyGeneratedKwh,
+        CapacityKw,
+        MeasurementIntervalS
+}
+.alter table CleanTurbineEvents policy update "[{\"IsEnabled\":true,\"Source\":\"RawTurbineEvents\",\"Query\":\"fx_cleanTurbineEvents\",\"IsTransactional\":false,\"PropagateIngestionProperties\":false,\"ManagedIdentity\":null}]"
+.alter table FactTurbineEvents policy update "[{\"IsEnabled\":true,\"Source\":\"CleanTurbineEvents\",\"Query\":\"fx_factTurbineEvents\",\"IsTransactional\":false,\"PropagateIngestionProperties\":false,\"ManagedIdentity\":null}]"

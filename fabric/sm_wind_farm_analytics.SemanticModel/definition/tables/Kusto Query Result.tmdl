@@ -1,0 +1,223 @@
+table 'Kusto Query Result'
+	lineageTag: 4d6c5ec0-805e-44b7-ae57-07b222bd8620
+
+	column ReadingId
+		dataType: string
+		lineageTag: 17ea22b3-ef79-490b-a030-23a1e376fabb
+		summarizeBy: none
+		sourceColumn: ReadingId
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventTimeUtc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f402f943-be1e-46f5-99b5-7229e810c553
+		summarizeBy: none
+		sourceColumn: EventTimeUtc
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventMinute
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b6c7a72d-3e93-474c-83ac-73cd9896e75e
+		summarizeBy: none
+		sourceColumn: EventMinute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d2ea092-c2be-4a38-91fa-36f217f5f241
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b7608e4-bb2a-498d-8f0e-3ee3d6092a43
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bec1438-04d6-4851-a062-bab763f222c0
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: ebc4e43d-7f2f-41c4-a4fb-90bde3ea4212
+		summarizeBy: sum
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minute
+		dataType: int64
+		formatString: 0
+		lineageTag: 00ee23b8-96d2-4af4-a1b5-f8f39a4c11d1
+		summarizeBy: sum
+		sourceColumn: Minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Second
+		dataType: int64
+		formatString: 0
+		lineageTag: 8964f0f6-a9b2-492f-aa2f-b223bc122869
+		summarizeBy: sum
+		sourceColumn: Second
+
+		annotation SummarizationSetBy = Automatic
+
+	column TurbineId
+		dataType: string
+		lineageTag: 7a7306b4-12e8-4627-bfc6-6ef3709aca8e
+		summarizeBy: none
+		sourceColumn: TurbineId
+
+		annotation SummarizationSetBy = Automatic
+
+	column TurbineName
+		dataType: string
+		lineageTag: da23aeea-a317-4981-996d-8e4a40650b2d
+		summarizeBy: none
+		sourceColumn: TurbineName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FarmId
+		dataType: string
+		lineageTag: f8b6c050-8f00-481d-a47f-cedaf4c29314
+		summarizeBy: none
+		sourceColumn: FarmId
+
+		annotation SummarizationSetBy = Automatic
+
+	column FarmName
+		dataType: string
+		lineageTag: 84ec1a5e-0318-4b2d-a8a0-4de552687497
+		summarizeBy: none
+		sourceColumn: FarmName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 5695c38b-77fa-485c-85c4-eec8122679c2
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 5fa7315a-8f6d-4c33-a21f-89d88a44edba
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column WindSpeedMps
+		dataType: double
+		lineageTag: 91250426-173a-4e5c-8c43-b3e305f20537
+		summarizeBy: sum
+		sourceColumn: WindSpeedMps
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WindBand
+		dataType: string
+		lineageTag: f182f497-bfc2-4fce-b95f-431e53a3382c
+		summarizeBy: none
+		sourceColumn: WindBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column WindDirection
+		dataType: string
+		lineageTag: 9447c8e4-f8c7-4747-a856-27b03c95ea5d
+		summarizeBy: none
+		sourceColumn: WindDirection
+
+		annotation SummarizationSetBy = Automatic
+
+	column NacelleTempC
+		dataType: double
+		lineageTag: 765ce120-f7b2-4c40-9b91-063eaa98fe34
+		summarizeBy: sum
+		sourceColumn: NacelleTempC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TemperatureBand
+		dataType: string
+		lineageTag: fe670c32-993c-4731-8111-0d7da9f7f2ad
+		summarizeBy: none
+		sourceColumn: TemperatureBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column InstantPowerKw
+		dataType: double
+		lineageTag: 87e3f634-415a-4467-8f7e-352aed00798f
+		summarizeBy: sum
+		sourceColumn: InstantPowerKw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EnergyGeneratedKwh
+		dataType: double
+		lineageTag: a32cf407-51b7-46fc-9ca8-03bc3210195e
+		summarizeBy: sum
+		sourceColumn: EnergyGeneratedKwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CapacityKw
+		dataType: int64
+		formatString: 0
+		lineageTag: 507b4779-652e-4969-b23c-0d0de9225975
+		summarizeBy: sum
+		sourceColumn: CapacityKw
+
+		annotation SummarizationSetBy = Automatic
+
+	column MeasurementIntervalS
+		dataType: int64
+		formatString: 0
+		lineageTag: 94bd497c-bdf9-4ddc-a1b5-a7cc2a1e7f71
+		summarizeBy: sum
+		sourceColumn: MeasurementIntervalS
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Kusto Query Result' = m
+		mode: directQuery
+		source =
+				let
+				Source = AzureDataExplorer.Contents("https://trd-jfspr9sqbbh00pcqr1.z4.kusto.fabric.microsoft.com", "eh_wind_farm_operations", "FactTurbineEvents", [])
+				in
+				Source
+
+	annotation PBI_ResultType = Table
+

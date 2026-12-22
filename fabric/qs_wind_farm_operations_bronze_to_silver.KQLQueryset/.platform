@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLQueryset",
+    "displayName": "qs_wind_farm_operations_bronze_to_silver",
+    "description": "qs_wind_farm_operations_bronze_to_silver"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "92dc090f-68e2-b145-44d8-e1f7383586bc"
+  }
+}

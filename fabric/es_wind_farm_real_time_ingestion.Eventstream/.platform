@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventstream",
+    "displayName": "es_wind_farm_real_time_ingestion"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "767dd655-f91f-bd0c-4917-79e595d03aac"
+  }
+}

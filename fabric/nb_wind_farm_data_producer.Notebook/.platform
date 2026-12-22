@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_wind_farm_data_producer"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f3b2807-cb89-98a7-421b-a3b95a82b03b"
+  }
+}

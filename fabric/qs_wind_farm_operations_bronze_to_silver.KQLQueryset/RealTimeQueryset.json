@@ -1,0 +1,21 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "695c5f24-c5fc-4684-9e4b-9b7aefbd352a",
+        "clusterUri": "",
+        "type": "Fabric",
+        "databaseItemId": "34ef0363-5cfc-9b70-4f03-7f394a124919"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "a1e1fa61-c24b-4763-b4fb-123e8aabfc85",
+        "content": "// ============================================================\n// Script   : 02_silver_clean_turbine_events.kql\n// Objetivo : Tratar os eventos brutos (Bronze) e gravar na Silver\n// Origem   : RawTurbineEvents (coluna Data do tipo dynamic, JSON do Eventstream)\n// Destino  : CleanTurbineEvents\n// Execução : Eventhouse > KQL Database > comandos de gerenciamento\n// ============================================================\n\n//Run all commands below\n.execute database script with (ThrowOnErrors =true) <|\n\n// ---------- 1. Função de transformação ----------\n// Extrai cada campo do JSON (Data), converte para o tipo certo\n// e descarta registros sem as chaves mínimas.\n\n.create-or-alter function fx_cleanTurbineEvents(){\t\n\tRawTurbineEvents\n\t| project\n\t\tReadingId            = tostring(Data.reading_id),\n\t\tEventTimeUtc         = todatetime(Data.event_time_utc),\n\t\tTurbineId            = tostring(Data.turbine_id),\n\t\tTurbineName          = tostring(Data.turbine_name),\n\t\tFarmId               = tostring(Data.farm_id),\n\t\tFarmName             = tostring(Data.farm_name),\n\t\tRegion               = tostring(Data.region),\n\t\tStatus               = tostring(Data.status),\n\t\tWindSpeedMps         = toreal(Data.wind_speed_mps),\n\t\tWindDirection        = tostring(Data.wind_direction),\n\t\tNacelleTempC         = toreal(Data.nacelle_temp_c),\n\t\tInstantPowerKw       = toreal(Data.instant_power_kw),\n\t\tEnergyGeneratedKwh   = toreal(Data.energy_generated_kwh),\n\t\tCapacityKw           = toint(Data.capacity_kw),\n\t\tMeasurementIntervalS = toint(Data.measurement_interval_s)\n\t| where isnotempty(ReadingId)\n\t\tand isnotempty(TurbineId)\n\t\tand isnotnull(EventTimeUtc)\n}\n\n// ---------- 2. Tabela de destino ----------\n// O take 0 cria a tabela com o mesmo schema da saída da função, sem linhas\n.set-or-append CleanTurbineEvents <| fx_cleanTurbineEvents() | take 0\n\n// ---------- 3. Política de atualização ----------\n// A cada nova ingestão na Raw, roda a função e grava o resultado na Silver.\n.alter table CleanTurbineEvents policy update\n'[{\"IsEnabled\": true, \"Source\": \"RawTurbineEvents\", \"Query\": \"fx_cleanTurbineEvents\"}]'",
+        "title": "",
+        "dataSourceId": "695c5f24-c5fc-4684-9e4b-9b7aefbd352a"
+      }
+    ]
+  }
+}

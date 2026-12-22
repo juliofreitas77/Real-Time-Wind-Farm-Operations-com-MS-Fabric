@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "eh_wind_farm_operations",
+    "description": "eh_wind_farm_operations"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6ce1dddb-f759-9d57-41cd-920a2736a767"
+  }
+}

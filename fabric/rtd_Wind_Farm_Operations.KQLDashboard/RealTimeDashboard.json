@@ -1,0 +1,535 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate": "10s",
+    "minRefreshRate_V2": "10s",
+    "minRefreshRate_V3": "10s"
+  },
+  "tiles": [
+    {
+      "id": "e781e825-cee4-4f9c-9654-e7e7fff5d492",
+      "title": "Total Energy (kWh)",
+      "visualType": "card",
+      "pageId": "92e10de8-df49-4344-8f27-4b06cc3db75d",
+      "layout": {
+        "x": 0,
+        "y": 3,
+        "width": 6,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "15e4daa4-a541-42de-a6ff-5408b58ff751"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "large",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "240e53a6-8f4f-4f68-90bd-f31720f3028a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": ">=",
+                "column": "Value",
+                "values": [
+                  "3000"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "Strong production",
+            "icon": "completed",
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "ff0fad1a-683f-461b-a6cd-cb2ce0a12b87",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "<",
+                "column": "Value",
+                "values": [
+                  "3000"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "Low production",
+            "icon": "critical",
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6dd7c98b-4fbc-4653-9e8c-59adb840edcb",
+      "title": "Average Wind Speed  (m/s)",
+      "visualType": "card",
+      "pageId": "92e10de8-df49-4344-8f27-4b06cc3db75d",
+      "layout": {
+        "x": 6,
+        "y": 3,
+        "width": 6,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "60d9a00b-8b15-4b16-ac44-c90212d697b0"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "large",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "b19f91c4-bce3-48f3-ac85-f6c99e5aefa5",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "between",
+                "column": "Value",
+                "values": [
+                  "4",
+                  "18"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "Optimal range",
+            "icon": "completed",
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "20aa9ac2-b75a-48ff-9e1f-4fee03ec4a94",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": ">",
+                "column": "Value",
+                "values": [
+                  "18"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "Storm",
+            "icon": "warning",
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "513475b6-41c5-4ca5-8a37-68eaeb6a01d3",
+      "title": "Average Necelle Temperature (ºC)",
+      "visualType": "card",
+      "pageId": "92e10de8-df49-4344-8f27-4b06cc3db75d",
+      "layout": {
+        "x": 12,
+        "y": 3,
+        "width": 6,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "caa6be36-7476-49a2-9d51-1346fc5837bf"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "large",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "f9d303f2-c8f2-4897-a9fd-63a72b5b9497",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": ">",
+                "column": "Value",
+                "values": [
+                  "30"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "Hot",
+            "icon": "warning",
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "d6f3a5b2-2284-4f02-aa0a-564aa95f4284",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "<=",
+                "column": "Value",
+                "values": [
+                  "30"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "Normal",
+            "icon": "completed",
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2d039492-07b0-435f-a7b8-d0b032834add",
+      "title": "Active Turbine",
+      "visualType": "card",
+      "pageId": "92e10de8-df49-4344-8f27-4b06cc3db75d",
+      "layout": {
+        "x": 18,
+        "y": 3,
+        "width": 6,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "76036f92-ff5f-4fac-a32c-2d2fe42ab9d5"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "large",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "2f80e109-1be0-4cac-b088-1194cd8051ff",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Value",
+                "values": [
+                  "3"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "All online",
+            "icon": "completed",
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3d973429-44c4-4b76-acc0-47e4fb0704e0",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "<",
+                "column": "Value",
+                "values": [
+                  "3"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "At least one turbine down",
+            "icon": "warning",
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2332e76b-3423-4080-97c9-e6e3731f4b4d",
+      "title": "Real-Time Dashboard",
+      "visualType": "markdownCard",
+      "pageId": "92e10de8-df49-4344-8f27-4b06cc3db75d",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 3
+      },
+      "markdownText": "# Wind Farm Operations\n🟢 ** Live ** Showing data for the selected time range",
+      "visualOptions": {}
+    },
+    {
+      "id": "08267b87-9ae4-4b4e-ad09-c5ffaaf26204",
+      "title": "Energy Generated Over Time(kWh)",
+      "description": "Energia gerada por turbina, por minuto, no período selecionado no dashboard\n",
+      "visualType": "line",
+      "pageId": "92e10de8-df49-4344-8f27-4b06cc3db75d",
+      "layout": {
+        "x": 0,
+        "y": 6,
+        "width": 24,
+        "height": 6
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "6777d793-5161-4542-b25e-048f61e97c84"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "Energy per minute(kWh)",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {},
+        "hideLegend": false,
+        "legendLocation": "right",
+        "xColumnTitle": "Time",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "crossFilter": [],
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "247cfde3-be12-41aa-808b-52fae5474858",
+      "title": "Most Recent Readings",
+      "description": "Live monitoring of the latest 20 readings, tracking status, wind conditions, nacelle temperature, and power output.",
+      "visualType": "table",
+      "pageId": "92e10de8-df49-4344-8f27-4b06cc3db75d",
+      "layout": {
+        "x": 0,
+        "y": 12,
+        "width": 24,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "19f12fdd-789b-4db8-97dd-80180ac05217"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": false,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": [
+          {
+            "id": "848dd606-93f0-4557-bbf9-238d36bb5b3c",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Online"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "table"
+          },
+          {
+            "id": "ad792dc1-aef1-4b4d-9fe1-76f57a3a630f",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "!=",
+                "column": "Status",
+                "values": [
+                  "Online"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": "tentative",
+            "ruleName": "",
+            "visualType": "table"
+          }
+        ]
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "d27f99b3-1e6a-406e-a2d4-4aa31034e2bd",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "name": "eh_wind_farm_operations",
+      "databaseArtifactId": "4a124919-7f39-4f03-9b70-5cfc34ef0363",
+      "database": "34ef0363-5cfc-9b70-4f03-7f394a124919",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "81a495d7-4c01-4aa9-a957-630c1e9264e6"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "92e10de8-df49-4344-8f27-4b06cc3db75d"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "81a495d7-4c01-4aa9-a957-630c1e9264e6"
+      },
+      "text": "FactTurbineEvents\r\n| where EventTimeUtc between (_startTime .. _endTime)\r\n| summarize Value = round(sum(EnergyGeneratedKwh),2)",
+      "id": "15e4daa4-a541-42de-a6ff-5408b58ff751",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "81a495d7-4c01-4aa9-a957-630c1e9264e6"
+      },
+      "text": "FactTurbineEvents\r\n| where EventTimeUtc between (_startTime .. _endTime)\r\n| summarize Value = round(avg(WindSpeedMps),2)",
+      "id": "60d9a00b-8b15-4b16-ac44-c90212d697b0",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "81a495d7-4c01-4aa9-a957-630c1e9264e6"
+      },
+      "text": "FactTurbineEvents\r\n| where EventTimeUtc between (_startTime .. _endTime)\r\n| summarize Value = round(avg(NacelleTempC),2)",
+      "id": "caa6be36-7476-49a2-9d51-1346fc5837bf",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "81a495d7-4c01-4aa9-a957-630c1e9264e6"
+      },
+      "text": "FactTurbineEvents\r\n| where EventTimeUtc between (_startTime .. _endTime)\r\n| summarize Value = dcount(TurbineId)",
+      "id": "76036f92-ff5f-4fac-a32c-2d2fe42ab9d5",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "81a495d7-4c01-4aa9-a957-630c1e9264e6"
+      },
+      "text": "FactTurbineEvents\r\n| where EventTimeUtc between (_startTime .. _endTime)\r\n| summarize EnergyKwh = round(sum(EnergyGeneratedKwh), 2) by EventMinute, TurbineName\r\n| render timechart",
+      "id": "6777d793-5161-4542-b25e-048f61e97c84",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "81a495d7-4c01-4aa9-a957-630c1e9264e6"
+      },
+      "text": "// ============================================================\r\n// Visual  : Últimas leituras (tabela)\r\n// Origem  : FactTurbineEvents (Gold)\r\n// Objetivo: Exibir os 20 eventos mais recentes do período selecionado\r\n// ============================================================\r\nFactTurbineEvents\r\n| where EventTimeUtc between (_startTime .. _endTime )\r\n| top 20 by EventTimeUtc desc \r\n| project  \r\n    EventTimeUtc,\r\n    TurbineName,\r\n    Region,\r\n    Status,\r\n    WindSpeedMps,\r\n    WindDirection,\r\n    WindBand,\r\n    NacelleTempC,\r\n    TemperatureBand,\r\n    InstantPowerKw,\r\n    EnergyGeneratedKwh",
+      "id": "19f12fdd-789b-4db8-97dd-80180ac05217",
+      "usedVariables": [
+        "_endTime",
+        "_startTime"
+      ]
+    }
+  ],
+  "embeddedApps": []
+}
