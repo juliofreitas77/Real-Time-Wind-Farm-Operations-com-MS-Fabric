@@ -81,8 +81,7 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 
 ```
 ├── docs/
-│   ├── arquitetura.png            # Diagrama da solução
-│   └── arquitetura.excalidraw     # Versão editável simplificada (excalidraw.com)
+│   └── arquitetura.png            # Diagrama da solução
 ├── fabric/                        # Itens do workspace sincronizados pela integração Git do Fabric
 ├── kql/
 │   ├── 00_setup/                  # Organização das tabelas em pastas
