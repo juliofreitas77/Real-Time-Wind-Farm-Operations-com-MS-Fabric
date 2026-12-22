@@ -2,7 +2,7 @@
 
 Pipeline de dados **em tempo real** no **Microsoft Fabric (Real-Time Intelligence)** para operação de um parque eólico: ingestão de eventos das turbinas, tratamento em **arquitetura Medalhão (Bronze → Silver → Gold)** com **KQL**, dashboard operacional ao vivo, **alertas automáticos** e relatórios analíticos no **Power BI**.
 
-> Projeto desenvolvido durante o curso **[nome do curso]**, documentado e comentado por mim para fins de estudo e portfólio.
+> Projeto desenvolvido durante o curso **[Real-Time Intelligence e KQL com Microsoft Fabric]**, documentado e comentado por mim para fins de estudo e portfólio.
 
 ---
 
@@ -123,5 +123,5 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 
 ## 👤 Autor
 
-**[Seu nome]**: Engenheiro de Dados
-[LinkedIn](https://www.linkedin.com/in/seu-perfil) · [GitHub](https://github.com/seu-usuario)
+**[Júlio César Silva de Freitas]**: Engenheiro de Dados
+[LinkedIn](https://www.linkedin.com/in/juliocsilvafreitas/) · [GitHub](https://github.com/juliofreitas77)
