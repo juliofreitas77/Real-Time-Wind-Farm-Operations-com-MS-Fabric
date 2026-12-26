@@ -18,6 +18,8 @@ The solution demonstrates event ingestion, KQL-based transformations, a Bronzeâ€
 
 ![Microsoft Fabric wind farm real-time architecture](docs/arquitetura.png)
 
+See the [detailed architecture diagram and component responsibilities](docs/architecture.md).
+
 The project uses a Python notebook as a telemetry producer. It sends turbine events to an Eventstream Custom Endpoint through the Azure Event Hubs-compatible interface. Fabric routes the events to the configured Lakehouse and Eventhouse destinations.
 
 The Eventhouse KQL Database supports the streaming transformation and query layer. A Real-Time Dashboard provides operational visibility, Activator supports alert scenarios, and a DirectQuery semantic model enables analytical reporting in Power BI.
