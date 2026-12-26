@@ -1,127 +1,191 @@
-# ⚡ Real Time Wind Farm Operations com MS Fabric
+# Real-Time Wind Farm Operations | Microsoft Fabric
 
-Pipeline de dados **em tempo real** no **Microsoft Fabric (Real-Time Intelligence)** para operação de um parque eólico: ingestão de eventos das turbinas, tratamento em **arquitetura Medalhão (Bronze → Silver → Gold)** com **KQL**, dashboard operacional ao vivo, **alertas automáticos** e relatórios analíticos no **Power BI**.
+[![Microsoft Fabric](https://img.shields.io/badge/Microsoft%20Fabric-Real--Time%20Intelligence-742774?logo=microsoft)](https://www.microsoft.com/microsoft-fabric)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![KQL](https://img.shields.io/badge/Query-KQL-0078D4)](https://learn.microsoft.com/azure/data-explorer/kusto/query/)
 
-> Projeto desenvolvido durante o curso **Real-Time Intelligence e KQL com Microsoft Fabric**, documentado e comentado por mim para fins de estudo e portfólio.
+**An end-to-end learning project that simulates wind turbine telemetry and processes streaming events with Microsoft Fabric Real-Time Intelligence.**
+
+The solution demonstrates event ingestion, KQL-based transformations, a Bronze–Silver–Gold data flow, live operational monitoring, alerting, and analytical consumption through Power BI.
+
+> **Project context:** developed as part of the *Real-Time Intelligence and KQL with Microsoft Fabric* training. The turbine telemetry is simulated; this repository is a technical portfolio project, not a production wind-farm control system.
+
+[Architecture](#architecture) · [Data flow](#data-flow-and-medallion-design) · [Technology stack](#technology-stack) · [Repository structure](#repository-structure) · [Run the project](#run-the-project) · [Author](#author) · [Português](README.pt-BR.md)
 
 ---
 
-## 🏗️ Arquitetura
+## Architecture
 
-![Arquitetura do projeto](docs/arquitetura.png)
+![Microsoft Fabric wind farm real-time architecture](docs/arquitetura.png)
 
-| Passo | Etapa | Descrição |
+The project uses a Python notebook as a telemetry producer. It sends turbine events to an Eventstream Custom Endpoint through the Azure Event Hubs-compatible interface. Fabric routes the events to the configured Lakehouse and Eventhouse destinations.
+
+The Eventhouse KQL Database supports the streaming transformation and query layer. A Real-Time Dashboard provides operational visibility, Activator supports alert scenarios, and a DirectQuery semantic model enables analytical reporting in Power BI.
+
+## Data flow and Medallion design
+
+```text
+Python telemetry simulator
+          |
+          v
+Eventstream - Custom Endpoint
+          |
+          +---------------------> Lakehouse archive
+          |
+          v
+Eventhouse / KQL Database
+          |
+          v
+Bronze: RawTurbineEvents
+          |  update policy
+          v
+Silver: CleanTurbineEvents
+          |  update policy
+          v
+Gold: FactTurbineEvents
+          |
+          +----> Real-Time Dashboard
+          |            |
+          |            +----> Activator alert scenarios
+          |
+          +----> Semantic Model (DirectQuery) ----> Power BI
+```
+
+### Medallion layers
+
+| Layer | Table | Purpose |
 |---|---|---|
-| 1 | **Fonte de dados** | Um **Notebook** (Python) simula a fonte de dados em tempo real (leituras das turbinas) e envia os eventos para o **Custom Endpoint do Eventstream** usando o SDK do **Azure Event Hubs** |
-| 2 | **Ingestão e tratamento** | O **Eventstream** grava os eventos em um **Lakehouse** e em um **KQL Database** dentro de um **Eventhouse**, onde os dados passam pelas camadas Bronze, Silver e Gold. A lógica de carga fica em **KQL Querysets** |
-| 3 | **Consumo** | **Real-Time Dashboard** para monitoramento ao vivo e **Semantic Model** em **DirectQuery** sobre o KQL Database |
-| 4 | **Alertas** | **Activator** dispara alertas a partir do Real-Time Dashboard |
-| 5 | **Analytics** | **Relatórios no Power BI** construídos sobre o Semantic Model |
+| **Bronze** | `RawTurbineEvents` | Retains incoming Eventstream payloads as JSON in the `Data` column. |
+| **Silver** | `CleanTurbineEvents` | Extracts and types the event attributes and filters records missing the minimum required identifiers and event timestamp. |
+| **Gold** | `FactTurbineEvents` | Adds time attributes and business classifications for wind speed and nacelle temperature. |
 
----
+The Silver and Gold transformations are implemented as KQL functions and chained **update policies**:
 
-## 🧰 Tecnologias
-
-- **Microsoft Fabric**: Eventstream, Eventhouse, KQL Database, KQL Queryset, Lakehouse, Notebook
-- **Real-Time Intelligence**: Real-Time Dashboard, Activator
-- **Power BI**: Semantic Model (DirectQuery), relatórios
-- **Linguagens**: KQL (Kusto Query Language), Python
-- **Streaming**: Eventstream Custom Endpoint (protocolo Event Hub), SDK `azure-eventhub` e `semantic-link-labs`
-
----
-
-## 🥉🥈🥇 Arquitetura Medalhão no Eventhouse
-
-| Camada | Tabela | Conteúdo |
-|---|---|---|
-| **Bronze** | `RawTurbineEvents` | Eventos brutos como chegam do Eventstream (JSON na coluna `Data`) |
-| **Silver** | `CleanTurbineEvents` | Campos extraídos do JSON, tipados e com regras de qualidade (sem ID, turbina ou data = descartado) |
-| **Gold** | `FactTurbineEvents` | Dados enriquecidos: atributos de tempo (minuto, hora, dia...) e faixas de **vento** e **temperatura** |
-
-A movimentação entre camadas é **automática**, feita por **update policies encadeadas**:
-
-```
-RawTurbineEvents ──(update policy)──▶ CleanTurbineEvents ──(update policy)──▶ FactTurbineEvents
+```text
+RawTurbineEvents
+  └── fx_cleanTurbineEvents() ──> CleanTurbineEvents
+        └── fx_factTurbineEvents() ──> FactTurbineEvents
 ```
 
-Cada nova ingestão na Bronze dispara a função de limpeza (`fx_cleanTurbineEvents`). Cada gravação na Silver dispara a função de enriquecimento (`fx_factTurbineEvents`). Não há agendador: o processamento acontece no momento da ingestão.
+This design moves newly ingested records through the layers at ingestion time, without relying on a scheduled batch orchestration job for these transformations.
 
-### Regras de negócio da camada Gold
+### Simulation and event attributes
 
-| Faixa de vento (`WindBand`) | Velocidade (m/s) |
+The notebook defines three simulated turbines across two wind farms. It generates telemetry every two seconds and sends the events in Event Hubs batches. The generated payload includes:
+
+- Turbine, farm, and region identifiers
+- UTC event timestamp and unique reading ID
+- Operational status and wind direction
+- Wind speed and nacelle temperature
+- Instantaneous power, generated energy, and nominal capacity
+
+The producer retrieves the Eventstream source connection at runtime using `semantic-link-labs`; connection strings are not hard-coded in the notebook.
+
+### Gold business classifications
+
+**Wind speed — `WindBand`**
+
+| Classification | Wind speed |
+|---|---:|
+| Low | below 4 m/s |
+| Normal | 4 to below 10 m/s |
+| Strong | 10 to below 18 m/s |
+| Storm | 18 m/s or higher |
+
+**Nacelle temperature — `TemperatureBand`**
+
+| Classification | Nacelle temperature |
+|---|---:|
+| Normal | below 40 °C |
+| Warm | 40 to below 55 °C |
+| Hot | 55 °C or higher |
+
+Null sensor readings are classified as `Unknown`, rather than being incorrectly assigned to an extreme category.
+
+## Real-time monitoring and analytics
+
+The repository includes KQL queries used by the Real-Time Dashboard:
+
+- **Energy generated by turbine:** aggregates generated energy by minute and turbine within the dashboard's selected time range.
+- **Latest turbine readings:** displays the latest 20 events with operational status, wind conditions, nacelle temperature, and power metrics.
+
+The Activator item is included for alert scenarios based on dashboard tiles, such as high nacelle temperature or strong wind conditions. The semantic model is configured for DirectQuery over the KQL Database and is used by the Power BI report.
+
+## Technology stack
+
+| Area | Technologies |
 |---|---|
-| Low | < 4 |
-| Normal | 4 a 10 |
-| Strong | 10 a 18 |
-| Storm | ≥ 18 |
+| Streaming ingestion | Microsoft Fabric Eventstream, Custom Endpoint, Azure Event Hubs Python SDK |
+| Real-time data | Microsoft Fabric Eventhouse, KQL Database |
+| Data storage | Microsoft Fabric Lakehouse |
+| Transformations | KQL, stored functions, update policies |
+| Event generation | Python 3.12, `azure-eventhub`, `semantic-link-labs` |
+| Monitoring and alerting | Real-Time Dashboard, Activator |
+| Analytics | Power BI, Semantic Model, DirectQuery |
+| Source control | Git, GitHub, Microsoft Fabric Git integration |
 
-| Faixa de temperatura (`TemperatureBand`) | Nacele (°C) |
-|---|---|
-| Normal | < 40 |
-| Warm | 40 a 55 |
-| Hot | ≥ 55 |
+## Repository structure
 
-Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha de sensor não apareça como tempestade ou superaquecimento.
-
----
-
-## 📊 Consumo dos dados
-
-**Real-Time Dashboard**, com atualização ao vivo e filtro de período:
-- Energia gerada por turbina, minuto a minuto
-- Últimas 20 leituras: status, vento, temperatura da nacele e potência
-
-**Activator**: alertas disparados a partir dos tiles do dashboard (por exemplo, temperatura elevada ou vento forte).
-
-**Power BI**: Semantic Model em DirectQuery sobre o KQL Database, para relatórios analíticos.
-
----
-
-## 📁 Estrutura do repositório
-
-```
+```text
+.
 ├── docs/
-│   └── arquitetura.png            # Diagrama da solução
-├── fabric/                        # Itens do workspace sincronizados pela integração Git do Fabric
+│   └── arquitetura.png
+├── fabric/
+│   ├── *.Eventhouse/
+│   ├── *.Eventstream/
+│   ├── *.Lakehouse/
+│   ├── *.Notebook/
+│   ├── *.KQLQueryset/
+│   ├── *.KQLDashboard/
+│   ├── *.Reflex/
+│   ├── *.SemanticModel/
+│   └── *.Report/
 ├── kql/
-│   ├── 00_setup/                  # Organização das tabelas em pastas
-│   ├── 02_silver/                 # Função, tabela e update policy da Silver
-│   ├── 03_gold/                   # Função, tabela e update policy da Gold
-│   ├── 04_dashboard/              # Queries dos tiles do Real-Time Dashboard
-│   └── 99_validacao/              # Queries de qualidade de dados
-└── README.md
+│   ├── 00_setup/
+│   ├── 02_silver/
+│   ├── 03_gold/
+│   ├── 04_dashboard/
+│   └── 99_validacao/
+├── README.md
+└── README.pt-BR.md
 ```
 
-> A pasta `fabric/` é mantida pela integração Git do Fabric: cada item (Eventstream, Eventhouse, Querysets, Dashboard, Activator, Notebook, Semantic Model, Report) fica numa pasta no formato `NomeDoItem.TipoDoItem`.
+The `fabric/` directory contains workspace items synchronized through Microsoft Fabric Git integration. The `kql/` directory provides focused, readable KQL scripts for transformations, dashboard queries, and data validation.
+
+## Run the project
+
+The repository contains both the Fabric item definitions and the KQL scripts. To reproduce the solution, use a Microsoft Fabric workspace with the required Real-Time Intelligence capabilities and follow this high-level sequence:
+
+1. Create or connect a Fabric workspace and configure the Eventhouse, KQL Database, Eventstream, and Lakehouse destinations.
+2. Configure the Eventstream Custom Endpoint source with the name expected by the notebook (`WindFarmSource`).
+3. Review the notebook constants for the Eventstream and source names, then run the notebook to start generating telemetry.
+4. Apply the KQL scripts for the Silver and Gold layers and confirm that the update policies are enabled.
+5. Run the validation queries under `kql/99_validacao/`.
+6. Configure the Real-Time Dashboard using the queries under `kql/04_dashboard/` and set up the desired Activator rules.
+7. Connect the semantic model and Power BI report to the KQL Database.
+
+**Important:** resource names and connections in a Fabric workspace must match the names expected by the notebook and KQL scripts. Review environment-specific settings before running the project. Do not commit connection strings, access keys, or other credentials.
+
+## Key engineering concepts demonstrated
+
+- Streaming event ingestion with Microsoft Fabric Eventstream
+- Event Hubs-compatible event production from a Fabric notebook
+- KQL data shaping, type conversion, filtering, and enrichment
+- Medallion architecture implemented in an Eventhouse KQL Database
+- Chained update policies for ingestion-time transformations
+- Data quality validation and null handling
+- Real-time operational monitoring and alert scenarios
+- DirectQuery integration between a KQL Database and Power BI
+- Git-based version control for Microsoft Fabric workspace items
+
+## Author
+
+**Júlio César Silva de Freitas**  
+Data Engineer
+
+- [LinkedIn](https://www.linkedin.com/in/juliocsilvafreitas/)
+- [GitHub](https://github.com/juliofreitas77)
 
 ---
 
-## ▶️ Como reproduzir
-
-1. Crie um workspace no Microsoft Fabric (com capacidade ou trial).
-2. Crie um **Eventhouse**. O KQL Database é criado junto.
-3. Crie um **Eventstream** com uma origem **Custom Endpoint** e destinos para o **Lakehouse** e para a tabela `RawTurbineEvents` no KQL Database.
-4. Execute o **Notebook** para simular o envio de eventos. A connection string do Custom Endpoint é obtida em tempo de execução pela API do Eventstream (`semantic-link-labs`), sem chaves no código.
-5. Rode os scripts KQL na ordem: `02_silver` → `03_gold` → `00_setup`.
-6. Valide com os scripts de `99_validacao`.
-7. Monte o **Real-Time Dashboard** com as queries de `04_dashboard` e configure os alertas no **Activator**.
-8. Crie o **Semantic Model** (DirectQuery) e os relatórios no **Power BI**.
-
----
-
-## 💡 Aprendizados
-
-- Ingestão e processamento de **streaming** no Fabric com Eventstream e Eventhouse
-- **KQL**: `project`, `where`, `summarize`, `bin`, `case`, `top`, funções armazenadas
-- **Update policies** encadeadas como alternativa a jobs agendados de ETL
-- Comandos de gerenciamento: `.create-or-alter function`, `.alter table policy update`, `.execute database script`
-- Validações de qualidade de dados (duplicidade, nulos)
-- Construção de dashboards em tempo real e alertas com Activator
-- Integração do KQL Database com Power BI via DirectQuery
-
----
-
-## 👤 Autor
-
-**Júlio César Silva de Freitas**: Engenheiro de Dados
-[LinkedIn](https://www.linkedin.com/in/juliocsilvafreitas/) · [GitHub](https://github.com/juliofreitas77)
+*Portuguese documentation: [README.pt-BR.md](README.pt-BR.md).*
