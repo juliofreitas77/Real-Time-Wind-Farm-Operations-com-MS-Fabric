@@ -1,0 +1,64 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "1a22b4050058a430c074",
+  "position": {
+    "x": 10.514786418400876,
+    "y": 113.55969331872946,
+    "z": 3,
+    "height": 168.236582694414,
+    "width": 279.69331872946333,
+    "tabOrder": 3
+  },
+  "visual": {
+    "visualType": "listSlicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "TurbineName"
+                }
+              },
+              "queryRef": "Kusto Query Result.TurbineName",
+              "nativeQueryRef": "TurbineName",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e2535ffeb40bade434a2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "TurbineName"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

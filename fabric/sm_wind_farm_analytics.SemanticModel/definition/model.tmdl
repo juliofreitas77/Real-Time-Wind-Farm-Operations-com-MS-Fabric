@@ -12,5 +12,7 @@ annotation ModelPopulated = value
 
 annotation PBI_QueryOrder = ["Kusto Query Result"]
 
+annotation PBI_ProTooling = ["WebModelingEdit"]
+
 ref table 'Kusto Query Result'
 

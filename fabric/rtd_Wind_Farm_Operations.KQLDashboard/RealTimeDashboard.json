@@ -3,8 +3,8 @@
   "flavor": "RTDashboard_Regular",
   "changeDetection": {
     "kind": "liveUpdates",
-    "fallbackRefreshRate": "1m",
     "minRefreshRate": "10s",
+    "fallbackRefreshRate": "1m",
     "minRefreshRate_V2": "10s",
     "minRefreshRate_V3": "10s"
   },
@@ -176,11 +176,11 @@
             "applyTo": "cells",
             "conditions": [
               {
-                "operator": ">",
-                "column": "Value",
                 "values": [
-                  "30"
-                ]
+                  "55"
+                ],
+                "operator": ">=",
+                "column": "Value"
               }
             ],
             "chainingOperator": "and",
@@ -202,7 +202,7 @@
                 "operator": "<=",
                 "column": "Value",
                 "values": [
-                  "30"
+                  "40"
                 ]
               }
             ],
@@ -211,6 +211,36 @@
             "color": "green",
             "tag": "Normal",
             "icon": "completed",
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "629c5778-8910-4a85-93f2-aa0c983fbeba",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": ">",
+                "column": "Value",
+                "values": [
+                  "40"
+                ]
+              },
+              {
+                "operator": "<",
+                "column": "Value",
+                "values": [
+                  "55"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "Warm",
+            "icon": "warning",
             "ruleName": "",
             "visualType": "card"
           }

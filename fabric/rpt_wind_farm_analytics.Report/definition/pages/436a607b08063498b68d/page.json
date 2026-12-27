@@ -20,46 +20,6 @@
           }
         },
         "type": "RelativeTime",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "k",
-              "Entity": "Kusto Query Result",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Between": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "k"
-                        }
-                      },
-                      "Property": "EventTimeUtc"
-                    }
-                  },
-                  "LowerBound": {
-                    "DateAdd": {
-                      "Expression": {
-                        "Now": {}
-                      },
-                      "Amount": -1,
-                      "TimeUnit": 7
-                    }
-                  },
-                  "UpperBound": {
-                    "Now": {}
-                  }
-                }
-              }
-            }
-          ]
-        },
         "howCreated": "User"
       }
     ]
@@ -78,7 +38,7 @@
           "duration": {
             "expr": {
               "Literal": {
-                "Value": "'PT3S'"
+                "Value": "'PT45S'"
               }
             }
           }

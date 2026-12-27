@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
   "name": "89b531d207cd64e19d06",
   "position": {
-    "x": 11.020408163265305,
-    "y": 0,
+    "x": 10.514786418400876,
+    "y": 304.92880613362541,
     "z": 0,
-    "height": 493.71428571428572,
-    "width": 1908.7346938775509,
+    "height": 323.855421686747,
+    "width": 1909.4852135815991,
     "tabOrder": 0
   },
   "visual": {
@@ -169,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "' Energy Generated Over Time (k'"
+                  "Value": "'Wind Energy Generation by Turbine (kWh)'"
                 }
               }
             }
@@ -182,7 +182,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "47ea7c2818004a911375",
+        "name": "4f058a4cc12a1c8d81e4",
         "field": {
           "Column": {
             "Expression": {
@@ -196,7 +196,21 @@
         "type": "Categorical"
       },
       {
-        "name": "f21c6e8e69a7b6e71581",
+        "name": "468247d5559d9e93bd40",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "TurbineName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "07ab7b4c00474ee7b940",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -213,20 +227,6 @@
           }
         },
         "type": "Advanced"
-      },
-      {
-        "name": "975c70d0964622d5306e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Kusto Query Result"
-              }
-            },
-            "Property": "TurbineName"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

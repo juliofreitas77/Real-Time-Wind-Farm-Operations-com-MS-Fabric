@@ -1,6 +1,58 @@
 table 'Kusto Query Result'
 	lineageTag: 4d6c5ec0-805e-44b7-ae57-07b222bd8620
 
+	measure 'Total Energy Generated (kWh)' =
+			
+			SUM(
+			    'Kusto Query Result'[EnergyGeneratedKwh]
+			)
+		lineageTag: 719786ab-afb3-46f1-a518-02de26196f78
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Wind Speed (m/s)' =
+			
+			AVERAGE('Kusto Query Result'[WindSpeedMps])
+		lineageTag: 138a84f5-0e1e-4596-bacd-3f162caa734e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Nacelle Temperature (°C)' =
+			
+			AVERAGE('Kusto Query Result'[NacelleTempC])
+		lineageTag: d03ec25f-60e5-42c8-a65c-97f4975f4d83
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Instant Power (kW)' =
+			
+			AVERAGE('Kusto Query Result'[InstantPowerKw])
+		lineageTag: a249bf3b-d0e3-408b-8630-c351acdfec10
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Turbines in Fault' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Kusto Query Result'[TurbineId]),
+			    'Kusto Query Result'[Status] = "Fault"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: e64be549-f1ce-4d35-b519-864c924672dd
+
+	measure 'Turbines in Maintenance' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Kusto Query Result'[TurbineId]),
+			    'Kusto Query Result'[Status] = "Preventive Maintenance"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 92106c18-9f06-4031-b2c5-47b92e5c13b3
+
 	column ReadingId
 		dataType: string
 		lineageTag: 17ea22b3-ef79-490b-a030-23a1e376fabb

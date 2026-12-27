@@ -1,0 +1,140 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "1e26844575ae2928ec82",
+  "position": {
+    "x": 10.514786418400876,
+    "y": 0,
+    "z": 2,
+    "height": 113.55969331872946,
+    "width": 1909.4852135815991,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "Total Energy Generated (kWh)"
+                }
+              },
+              "queryRef": "Kusto Query Result.Total Energy Generated (kWh)",
+              "nativeQueryRef": "Total Energy Generated (kWh)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "Average Instant Power (kW)"
+                }
+              },
+              "queryRef": "Kusto Query Result.Average Instant Power (kW)",
+              "nativeQueryRef": "Average Instant Power (kW)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "Average Nacelle Temperature (°C)"
+                }
+              },
+              "queryRef": "Kusto Query Result.Average Nacelle Temperature (°C)",
+              "nativeQueryRef": "Average Nacelle Temperature (°C)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Kusto Query Result"
+                    }
+                  },
+                  "Property": "Average Wind Speed (m/s)"
+                }
+              },
+              "queryRef": "Kusto Query Result.Average Wind Speed (m/s)",
+              "nativeQueryRef": "Average Wind Speed (m/s)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fae302b2872500302c45",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "Total Energy Generated (kWh)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c359e5f0e9ee1dabcb07",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "Average Instant Power (kW)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f3772d9c2d707ac7c909",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "Average Nacelle Temperature (°C)"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5348f80aee95d9077744",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "Average Wind Speed (m/s)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

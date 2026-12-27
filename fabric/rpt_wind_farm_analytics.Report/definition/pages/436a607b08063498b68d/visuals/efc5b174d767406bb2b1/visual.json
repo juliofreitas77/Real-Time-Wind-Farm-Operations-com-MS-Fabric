@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
   "name": "efc5b174d767406bb2b1",
   "position": {
-    "x": 11,
-    "y": 504,
+    "x": 10.514786418400876,
+    "y": 628.78422782037239,
     "z": 1,
-    "height": 494,
-    "width": 1909,
+    "height": 370.12048192771084,
+    "width": 1909.4852135815991,
     "tabOrder": 1
   },
   "visual": {
@@ -163,5 +163,135 @@
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "33e0ebe40d0d9a70c6e0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "TurbineName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "aa94793d01d774661583",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e00f31d4d6a6406a414e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "Status"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b34e75f08ed384dcc926",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "EventTimeUtc"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0a0335da34017d090452",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "WindSpeedMps"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "677d220d90c6538b3d57",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "WindDirection"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7fde7e69be7a06088003",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "NacelleTempC"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1c6045443025e0316808",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "InstantPowerKw"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7cc4d868436c7be09158",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Kusto Query Result"
+              }
+            },
+            "Property": "EnergyGeneratedKwh"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
