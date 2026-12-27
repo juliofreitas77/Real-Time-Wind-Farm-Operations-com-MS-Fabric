@@ -75,6 +75,26 @@ Leituras nulas de sensor são classificadas como **Unknown**, para que uma falha
 
 **Power BI**: Semantic Model em DirectQuery sobre o KQL Database, para relatórios analíticos.
 
+O relatório analítico utiliza a tabela Gold `FactTurbineEvents` e inclui indicadores de energia gerada, potência instantânea média, temperatura média da nacele e velocidade média do vento. Também foram adicionados indicadores operacionais para turbinas com falha e em manutenção preventiva, além de filtros por turbina, região, status e período do evento.
+
+As medidas de status contam turbinas distintas no contexto de filtro selecionado:
+
+```dax
+Turbines in Fault =
+CALCULATE(
+    DISTINCTCOUNT('Kusto Query Result'[TurbineId]),
+    'Kusto Query Result'[Status] = "Fault"
+)
+
+Turbines in Maintenance =
+CALCULATE(
+    DISTINCTCOUNT('Kusto Query Result'[TurbineId]),
+    'Kusto Query Result'[Status] = "Preventive Maintenance"
+)
+```
+
+**Nota:** esses indicadores representam turbinas distintas com eventos do status correspondente dentro do período filtrado; não devem ser interpretados isoladamente como uma fotografia garantida do estado operacional atual.
+
 ---
 
 ## 📁 Estrutura do repositório
